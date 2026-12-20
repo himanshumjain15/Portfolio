@@ -57,7 +57,7 @@ export const aboutParagraphs = [
 export const quickInfo = [
   { label: "Program", value: "MS Data Science" },
   { label: "University", value: "CU Boulder" },
-  { label: "GPA", value: "3.67 / 4.0" },
+  { label: "GPA", value: "3.74 / 4.0" },
   { label: "Location", value: "Boulder, CO" },
   { label: "Status", value: "Open to Relocate" },
 ];
