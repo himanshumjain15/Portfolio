@@ -1,10 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, School, Trophy, MapPin, Briefcase } from "lucide-react";
+import { Award, BookOpen, Briefcase, MapPin, School, Trophy } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { ScrollReveal } from "./ScrollReveal";
-import { aboutParagraphs, quickInfo, stats } from "@/data/portfolio";
+import { Sparkle } from "./Sparkle";
+import {
+  aboutParagraphs,
+  certifications,
+  personalInfo,
+  quickInfo,
+  sectionIntros,
+  skillGroups,
+  stats,
+} from "@/data/portfolio";
+
 const infoIcons: Record<string, typeof BookOpen> = {
   Program: BookOpen,
   University: School,
@@ -13,12 +23,16 @@ const infoIcons: Record<string, typeof BookOpen> = {
   Status: Briefcase,
 };
 
-function StatCounter({ value, suffix, label, accent }: {
-  value: number;
-  suffix: string;
-  label: string;
-  accent: string;
-}) {
+function CardTitle({ children }: { children: string }) {
+  return (
+    <h3 className="flex items-center gap-2.5 text-[24px] text-text-primary">
+      <Sparkle size={18} className="!static !animate-none shrink-0" />
+      {children}
+    </h3>
+  );
+}
+
+function StatCounter({ value, suffix, label }: { value: number; suffix: string; label: string }) {
   const [count, setCount] = useState(0);
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -28,120 +42,162 @@ function StatCounter({ value, suffix, label, accent }: {
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !started) {
-          el.classList.add("is-visible");
+        if (entry.isIntersecting) {
           setStarted(true);
-          observer.unobserve(el);
+          observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.3 }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [started]);
+  }, []);
 
   useEffect(() => {
     if (!started) return;
     const duration = 1400;
     const startTime = performance.now();
     const isFloat = value % 1 !== 0;
-
+    let frame = 0;
     const animate = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = eased * value;
-      setCount(isFloat ? parseFloat(current.toFixed(2)) : Math.floor(current));
-      if (progress < 1) requestAnimationFrame(animate);
+      const progress = Math.min((now - startTime) / duration, 1);
+      const current = (1 - Math.pow(1 - progress, 3)) * value;
+      setCount(isFloat ? parseFloat(current.toFixed(1)) : Math.floor(current));
+      if (progress < 1) frame = requestAnimationFrame(animate);
     };
-    requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
   }, [started, value]);
 
   return (
-    <div
-      ref={ref}
-      className="stat-card scroll-reveal p-4 rounded-xl border border-border-subtle"
-      style={{
-        "--stat-accent": accent,
-        background: `linear-gradient(135deg, color-mix(in srgb, ${accent} 4%, var(--surface-0)), var(--surface-0))`,
-      } as React.CSSProperties}
-    >
-      <div className="text-[34px] font-display font-bold text-text-primary leading-none mb-1">
-        {count}{suffix}
+    <div ref={ref} className="rounded-2xl p-5 bg-white/[0.03] border border-border-subtle">
+      <div className="font-display text-[38px] leading-none gradient-text inline-block">
+        {count}
+        {suffix}
       </div>
-      <div className="text-[13px] text-text-secondary font-medium">
-        {label}
-      </div>
+      <div className="mt-2 text-[14px] text-text-secondary">{label}</div>
     </div>
   );
 }
 
 export function AboutSection() {
+  const intro = sectionIntros.about;
+  const allSkills = Array.from(new Set(skillGroups.flatMap((g) => g.skills.map((s) => s.name))));
+  const half = Math.ceil(allSkills.length / 2);
+  const rows = [allSkills.slice(0, half), allSkills.slice(half)];
+
   return (
-    <section id="about" className="py-12">
+    <section id="about" className="relative py-24 md:py-32">
+      <div className="max-w-[1120px] mx-auto px-6">
+        <SectionHeading eyebrow={intro.eyebrow} title={intro.title} subtitle={intro.subtitle} />
 
-      <div className="max-w-layout mx-auto px-6 lg:px-8">
-        <SectionHeading accent="var(--accent-about)">About Me</SectionHeading>
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8">
-          {/* Left — Bio with accent bar */}
-          <div
-            className="space-y-6 pl-5 self-start"
-            style={{ borderLeft: "3px solid var(--accent-about)" }}
-          >
-            {aboutParagraphs.map((p, i) => (
-              <ScrollReveal key={i} delay={i * 100}>
-                <p className="text-[16px] text-text-primary/90 leading-[1.8] max-w-prose">
-                  {p}
-                </p>
-              </ScrollReveal>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Who I am */}
+          <ScrollReveal className="md:col-span-2">
+            <div className="portfolio-card p-7 md:p-8 h-full">
+              <CardTitle>Who I Am</CardTitle>
+              <p className="mt-2 text-[14px] text-text-tertiary">The short version.</p>
+              <p className="mt-6 text-[17px] text-text-primary leading-relaxed">
+                {personalInfo.description}
+              </p>
+              <div className="mt-5 space-y-4">
+                {aboutParagraphs.map((p, i) => (
+                  <p key={i} className="text-[15px] text-text-secondary leading-relaxed">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
 
-          {/* Right — Quick Info + Stats */}
-          <div className="space-y-6">
-            {/* Quick Info Card */}
-            <ScrollReveal>
-              <div
-                className="rounded-xl bg-surface-0 border border-border-subtle p-5"
-                style={{ borderLeft: "4px solid var(--accent-about)" }}
-              >
-                <h3 className="text-[13px] font-semibold uppercase tracking-[0.10em] text-accent-about mb-4">
-                  Quick Info
-                </h3>
-                <div className="space-y-3">
-                  {quickInfo.map((item) => {
-                    const Icon = infoIcons[item.label];
-                    return (
-                      <div key={item.label} className="flex items-center gap-3">
-                        {Icon && (
-                          <Icon size={16} />
-                        )}
-                        <span className="text-[13px] text-text-tertiary font-medium flex-1">
+          {/* Quick info */}
+          <ScrollReveal delay={80}>
+            <div className="portfolio-card p-7 md:p-8 h-full">
+              <CardTitle>Quick Info</CardTitle>
+              <ul className="mt-6 space-y-4">
+                {quickInfo.map((item) => {
+                  const Icon = infoIcons[item.label];
+                  return (
+                    <li key={item.label} className="flex items-center gap-3">
+                      <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-white/[0.05] border border-border-subtle text-[color:var(--mint)]">
+                        {Icon && <Icon size={16} />}
+                      </span>
+                      <span className="flex-1">
+                        <span className="block text-[12px] uppercase tracking-[0.1em] text-text-tertiary">
                           {item.label}
                         </span>
-                        <span className="text-[14px] text-text-primary font-medium">
+                        <span className="block text-[15px] font-medium text-text-primary">
                           {item.value}
                         </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </ScrollReveal>
-
-            {/* Stats */}
-            <div className="grid grid-cols-2 gap-3">
-              {stats.map((stat) => (
-                <StatCounter
-                  key={stat.label}
-                  value={stat.value}
-                  suffix={stat.suffix}
-                  label={stat.label}
-                  accent={stat.accent}
-                />
-              ))}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-          </div>
+          </ScrollReveal>
+
+          {/* By the numbers */}
+          <ScrollReveal className="md:col-span-3">
+            <div className="portfolio-card p-7 md:p-8">
+              <CardTitle>By the Numbers</CardTitle>
+              <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                {stats.map((s) => (
+                  <StatCounter key={s.label} value={s.value} suffix={s.suffix} label={s.label} />
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Toolbox marquee */}
+          <ScrollReveal className="md:col-span-2">
+            <div className="portfolio-card p-7 md:p-8 h-full overflow-hidden">
+              <CardTitle>My Toolbox</CardTitle>
+              <p className="mt-2 text-[14px] text-text-tertiary">
+                The languages, libraries and platforms I reach for.
+              </p>
+              <div className="mt-7 space-y-3">
+                {rows.map((row, r) => (
+                  <div key={r} className="marquee">
+                    <div
+                      className={`marquee-track ${r === 1 ? "reverse" : ""}`}
+                      style={{ "--marquee-duration": `${36 + r * 8}s` } as React.CSSProperties}
+                    >
+                      {[...row, ...row].map((name, k) => (
+                        <span
+                          key={`${name}-${k}`}
+                          aria-hidden={k >= row.length ? "true" : undefined}
+                          className="shrink-0 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-border-subtle text-[14px] font-semibold text-text-primary whitespace-nowrap"
+                        >
+                          {name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Certifications */}
+          <ScrollReveal delay={80}>
+            <div className="portfolio-card p-7 md:p-8 h-full">
+              <CardTitle>Certifications</CardTitle>
+              <ul className="mt-6 space-y-4">
+                {certifications.map((c) => (
+                  <li key={c.name} className="flex gap-3">
+                    <Award size={18} className="mt-0.5 shrink-0 text-[color:var(--sky)]" />
+                    <span>
+                      <span className="block text-[15px] font-medium text-text-primary leading-snug">
+                        {c.name}
+                      </span>
+                      <span className="block text-[13px] text-text-tertiary">{c.issuer}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

@@ -186,7 +186,7 @@ function WorkflowSteps({ steps }: { steps: string[] }) {
               )}
               <span
                 className="flex items-center justify-center w-8 h-8 rounded-full text-[13px] font-bold flex-shrink-0 z-10"
-                style={{ background: "var(--accent-projects)", color: "#fff" }}
+                style={{ background: "var(--accent-projects)", color: "var(--on-accent)" }}
               >
                 {i + 1}
               </span>

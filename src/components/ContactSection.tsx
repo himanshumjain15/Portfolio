@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Github, Linkedin, Mail, MapPin, Phone, Send, Check } from "lucide-react";
-import { SectionHeading } from "./SectionHeading";
+import { ArrowUpRight, Check, Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
 import { ScrollReveal } from "./ScrollReveal";
 import { personalInfo } from "@/data/portfolio";
 
@@ -36,122 +35,100 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="py-24">
-      <div className="max-w-layout mx-auto px-6 lg:px-8">
-        <SectionHeading accent="var(--accent-contact)">Contact</SectionHeading>
-
-        {/* Greeting */}
+    <section id="contact" className="relative pt-24 md:pt-32 pb-16">
+      <div className="max-w-[1120px] mx-auto px-6">
+        {/* Gradient call-to-action */}
         <ScrollReveal>
-          <div className="mb-10">
-            <p className="text-[28px] sm:text-[34px] font-display font-bold text-text-primary leading-tight mb-2">
-              Working on something
-            </p>
-            <p className="text-[28px] sm:text-[34px] font-display font-bold text-accent-contact leading-tight">
-              interesting? Let&apos;s talk.
-            </p>
-            <p className="text-[16px] text-text-secondary mt-4 max-w-prose">
-              I am always open to discussing data science projects, research collaborations,
-              or opportunities in applied ML and analytics.
-            </p>
+          <div
+            className="relative overflow-hidden rounded-3xl px-8 py-10 md:px-14 md:py-14 text-[#0B1220]"
+            style={{ background: "linear-gradient(110deg, var(--mint), var(--sky))" }}
+          >
+            <div
+              className="absolute -right-16 -bottom-24 w-80 h-80 rounded-full bg-white/20 blur-3xl pointer-events-none"
+              aria-hidden="true"
+            />
+            <div className="relative flex flex-col md:flex-row md:items-center gap-8 md:gap-16">
+              <div className="flex-1">
+                <h2 className="text-[32px] md:text-[40px] leading-[1.1]">
+                  Working on something interesting? Let&apos;s talk.
+                </h2>
+                <p className="mt-4 text-[16px] md:text-[17px] text-[#0B1220]/80 max-w-[560px] leading-relaxed">
+                  I am always open to discussing data science projects, research collaborations,
+                  or opportunities in applied ML and analytics.
+                </p>
+              </div>
+              <a href={`mailto:${personalInfo.email}`} className="btn-dark self-start md:self-center">
+                Contact Me
+                <ArrowUpRight size={16} className="arrow-up-right" />
+              </a>
+            </div>
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10">
-          {/* Social links */}
-          <div className="space-y-3">
-            {socialLinks.map((link, i) => (
-              <ScrollReveal key={link.label} delay={i * 80}>
-                <a
-                  href={link.href}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-1 transition-all group border-l-[3px] border-l-transparent hover:border-l-accent-contact hover:pl-4"
-                >
-                  <div
-                    className="flex items-center justify-center w-10 h-10 rounded-lg transition-colors"
-                    style={{
-                      background: "color-mix(in srgb, var(--accent-contact) 10%, transparent)",
-                      color: "var(--accent-contact)",
-                    }}
-                  >
-                    <link.icon size={18} />
-                  </div>
-                  <div>
-                    <p className="text-[12px] text-text-tertiary font-medium uppercase tracking-wide">
-                      {link.label}
-                    </p>
-                    <p className="text-[15px] text-text-primary group-hover:text-accent-contact transition-colors">
-                      {link.value}
-                    </p>
-                  </div>
-                </a>
-              </ScrollReveal>
-            ))}
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Direct links */}
+          <ScrollReveal>
+            <div className="portfolio-card p-6 md:p-8 h-full">
+              <h3 className="text-[24px] text-text-primary">Reach me directly</h3>
+              <ul className="mt-6 space-y-1">
+                {socialLinks.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target={link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="group flex items-center gap-4 p-3 -mx-3 rounded-2xl hover:bg-white/[0.04] transition-colors"
+                    >
+                      <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.05] border border-border-subtle text-[color:var(--mint)]">
+                        <link.icon size={18} />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-[12px] uppercase tracking-[0.1em] text-text-tertiary">
+                          {link.label}
+                        </span>
+                        <span className="block text-[15px] text-text-primary truncate group-hover:text-[color:var(--mint)] transition-colors">
+                          {link.value}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
 
-            {/* Availability card */}
-            <ScrollReveal delay={400}>
-              <div
-                className="mt-4 p-4 rounded-xl"
-                style={{
-                  background: "color-mix(in srgb, var(--accent-experience) 8%, transparent)",
-                  border: "1px solid color-mix(in srgb, var(--accent-experience) 25%, transparent)",
-                }}
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-experience opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-experience" />
-                  </span>
-                  <span className="text-[13px] font-semibold text-accent-experience">
-                    Currently Available
-                  </span>
-                </div>
-                <p className="text-[13px] text-text-secondary">
-                  Open to internship and full-time roles in Data Science, Data Engineering, and Applied ML.
+              <div className="mt-6 flex items-start gap-3 rounded-2xl p-4 bg-emerald-400/[0.07] border border-emerald-300/20">
+                <span className="relative flex h-2 w-2 mt-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                <p className="text-[14px] text-text-secondary">
+                  <span className="font-semibold text-text-primary">Currently available.</span> Open to
+                  internship and full-time roles in Data Science, Data Engineering, and Applied ML.
                   Open to relocate.
                 </p>
               </div>
-            </ScrollReveal>
-          </div>
+            </div>
+          </ScrollReveal>
 
           {/* Contact form */}
-          <ScrollReveal>
-            <form onSubmit={handleSubmit} className="space-y-5">
+          <ScrollReveal delay={80}>
+            <form onSubmit={handleSubmit} className="portfolio-card p-6 md:p-8 h-full flex flex-col gap-4">
+              <h3 className="text-[24px] text-text-primary mb-2">Send a message</h3>
               <div className="form-field">
-                <input
-                  type="text"
-                  name="name"
-                  placeholder=" "
-                  required
-                  autoComplete="name"
-                />
-                <label>Your Name</label>
+                <input id="contact-name" type="text" name="name" placeholder=" " required autoComplete="name" />
+                <label htmlFor="contact-name">Your Name</label>
               </div>
               <div className="form-field">
-                <input
-                  type="email"
-                  name="email"
-                  placeholder=" "
-                  required
-                  autoComplete="email"
-                />
-                <label>Email Address</label>
+                <input id="contact-email" type="email" name="email" placeholder=" " required autoComplete="email" />
+                <label htmlFor="contact-email">Email Address</label>
               </div>
-              <div className="form-field">
-                <textarea
-                  name="message"
-                  rows={5}
-                  placeholder=" "
-                  required
-                />
-                <label>Message</label>
+              <div className="form-field flex-1">
+                <textarea id="contact-message" name="message" rows={5} placeholder=" " required className="h-full resize-none" />
+                <label htmlFor="contact-message">Message</label>
               </div>
-
               <button
                 type="submit"
                 disabled={formState === "sending"}
                 className="btn-primary w-full justify-center"
-                style={{ "--btn-color": "var(--accent-contact)" } as React.CSSProperties}
               >
                 {formState === "idle" && (
                   <>
@@ -159,13 +136,7 @@ export function ContactSection() {
                     Send Message
                   </>
                 )}
-                {formState === "sending" && (
-                  <span className="flex gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-bounce" style={{ animationDelay: "0ms" }} />
-                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-bounce" style={{ animationDelay: "150ms" }} />
-                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-bounce" style={{ animationDelay: "300ms" }} />
-                  </span>
-                )}
+                {formState === "sending" && "Opening your mail app…"}
                 {formState === "sent" && (
                   <>
                     <Check size={16} />

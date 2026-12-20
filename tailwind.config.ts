@@ -38,9 +38,6 @@ const config: Config = {
         layout: "1200px",
         prose: "640px",
       },
-      spacing: {
-        "timeline": "var(--timeline-width)",
-      },
       keyframes: {
         "fade-in-up": {
           "0%": { opacity: "0", transform: "translateY(24px)" },
