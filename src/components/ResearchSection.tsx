@@ -1,122 +1,65 @@
-"use client";
-
-import { Award, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Award } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { ScrollReveal } from "./ScrollReveal";
-import { research } from "@/data/portfolio";
+import { research, sectionIntros } from "@/data/portfolio";
 
 export function ResearchSection() {
+  const intro = sectionIntros.research;
+
   return (
-    <section id="research" className="py-24">
-      <div className="max-w-layout mx-auto px-6 lg:px-8">
-        <SectionHeading accent="var(--accent-research)">Research</SectionHeading>
+    <section id="research" className="relative py-24 md:py-32">
+      <div className="max-w-[1000px] mx-auto px-6">
+        <SectionHeading eyebrow={intro.eyebrow} title={intro.title} subtitle={intro.subtitle} />
 
-        <div className="space-y-6">
-          {research.map((paper, i) => (
-            <ScrollReveal key={paper.id} delay={i * 100}>
-              <div
-                className="portfolio-card p-6 lg:p-8"
-                style={{ "--card-accent": "var(--accent-research)" } as React.CSSProperties}
-              >
-                {/* Award badge */}
-                {paper.award && (
-                  <div className="flex items-center gap-2 mb-4">
-                    <div
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[12px] font-semibold"
-                      style={{
-                        background: "color-mix(in srgb, var(--accent-research) 15%, transparent)",
-                        color: "var(--accent-research)",
-                        border: "1px solid color-mix(in srgb, var(--accent-research) 30%, transparent)",
-                      }}
+        <div className="space-y-8">
+          {research.map((paper) => (
+            <ScrollReveal key={paper.id}>
+              <article className="portfolio-card is-interactive overflow-hidden p-7 md:p-10">
+                <div className="flex flex-wrap items-center gap-3">
+                  {paper.award && (
+                    <span
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-bold text-[#0B1220]"
+                      style={{ background: "var(--accent-gradient)" }}
                     >
-                      <Award size={14} />
+                      <Award size={13} />
                       {paper.award}
-                    </div>
-                  </div>
-                )}
+                    </span>
+                  )}
+                  <span className="eyebrow !text-[12px]">
+                    {paper.status} &nbsp;•&nbsp; {paper.year}
+                  </span>
+                </div>
 
-                {/* Title */}
-                <h3 className="text-[22px] font-display font-semibold text-text-primary mb-2 leading-tight">
+                <h3 className="mt-5 text-[26px] md:text-[32px] text-text-primary leading-[1.2]">
                   {paper.title}
                 </h3>
-
-                {/* Venue + Status */}
-                <div className="flex flex-wrap items-center gap-3 mb-4">
-                  <span
-                    className="inline-flex px-2.5 py-1 rounded-md text-[12px] font-semibold"
-                    style={{
-                      background: "linear-gradient(135deg, var(--accent-research), color-mix(in srgb, var(--accent-research) 80%, #fff))",
-                      color: "#fff",
-                    }}
-                  >
-                    {paper.venue}
-                  </span>
-                  <span className="text-[13px] text-text-tertiary">
-                    {paper.year}
-                  </span>
-                  <span
-                    className="tag-link text-[11px]"
-                    style={{ "--tag-color": "var(--accent-experience)" } as React.CSSProperties}
-                  >
-                    {paper.status}
-                  </span>
-                </div>
-
-                {/* Authors */}
-                <p className="text-[14px] text-text-secondary mb-4">
-                  {paper.authors}
+                <p className="mt-3 text-[14px] text-text-tertiary">
+                  {paper.authors} · {paper.venue}
                 </p>
 
-                {/* Summary */}
-                <p className="text-[15px] text-text-primary/85 leading-relaxed mb-6 max-w-prose">
-                  {paper.summary}
-                </p>
+                <div className="my-6 h-px bg-border-subtle" />
 
-                {/* Key findings */}
-                <div className="mb-6">
-                  <h4 className="text-[13px] font-semibold uppercase tracking-[0.10em] text-accent-research mb-3">
-                    Key Findings
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {paper.findings.map((finding, j) => (
-                      <div
-                        key={j}
-                        className="flex items-start gap-3 p-3 rounded-lg"
-                        style={{
-                          background: "color-mix(in srgb, var(--accent-research) 8%, transparent)",
-                        }}
-                      >
-                        <span
-                          className="flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-bold flex-shrink-0 mt-0.5"
-                          style={{
-                            background: "var(--accent-research)",
-                            color: "#fff",
-                          }}
-                        >
-                          {j + 1}
-                        </span>
-                        <p className="text-[13px] text-text-primary/85">
-                          {finding}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+                <p className="text-[16px] text-text-secondary leading-relaxed">{paper.summary}</p>
+
+                <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {paper.findings.map((finding, j) => (
+                    <div key={j} className="rounded-2xl p-5 bg-white/[0.03] border border-border-subtle">
+                      <span className="font-display text-[28px] leading-none gradient-text">
+                        0{j + 1}
+                      </span>
+                      <p className="mt-3 text-[14px] text-text-secondary leading-relaxed">{finding}</p>
+                    </div>
+                  ))}
                 </div>
 
-                {/* Tags + Links */}
-                <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap gap-2">
                     {paper.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="tag-link"
-                        style={{ "--tag-color": "var(--accent-research)" } as React.CSSProperties}
-                      >
+                      <span key={tag} className="tag-link">
                         {tag}
                       </span>
                     ))}
                   </div>
-
                   <div className="flex gap-3">
                     {paper.links.map((link) => (
                       <a
@@ -124,17 +67,15 @@ export function ResearchSection() {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-text text-[14px]"
-                        style={{ "--btn-color": "var(--accent-research)" } as React.CSSProperties}
+                        className="btn-primary"
                       >
-                        <ExternalLink size={14} />
-                        {link.label}
-                        <span className="arrow">→</span>
+                        Read the {link.label.toLowerCase()}
+                        <ArrowUpRight size={16} className="arrow-up-right" />
                       </a>
                     ))}
                   </div>
                 </div>
-              </div>
+              </article>
             </ScrollReveal>
           ))}
         </div>

@@ -1,52 +1,23 @@
-"use client";
-
-import { useEffect, useRef } from "react";
+import { ScrollReveal } from "./ScrollReveal";
 
 interface SectionHeadingProps {
-  children: string;
-  accent: string;
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
   className?: string;
 }
 
-export function SectionHeading({ children, accent, className = "" }: SectionHeadingProps) {
-  const ref = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const chars = children.split("");
-
+/** Centered section intro: gradient eyebrow, serif title, muted one-liner. */
+export function SectionHeading({ eyebrow, title, subtitle, className = "" }: SectionHeadingProps) {
   return (
-    <h2
-      ref={ref}
-      className={`section-heading char-split text-[28px] md:text-[45px] font-display font-bold text-text-primary mb-8 ${className}`}
-      style={{ "--heading-accent": accent } as React.CSSProperties}
-      aria-label={children}
-    >
-      {chars.map((char, i) => (
-        <span
-          key={i}
-          style={{ animationDelay: `${i * 18}ms` }}
-          aria-hidden="true"
-        >
-          {char === " " ? "\u00A0" : char}
-        </span>
-      ))}
-    </h2>
+    <ScrollReveal className={`text-center mb-14 md:mb-20 ${className}`}>
+      <p className="eyebrow mb-4">{eyebrow}</p>
+      <h2 className="text-[36px] md:text-[52px] text-text-primary">{title}</h2>
+      {subtitle && (
+        <p className="mt-5 text-[17px] md:text-[18px] text-text-secondary max-w-[560px] mx-auto leading-relaxed">
+          {subtitle}
+        </p>
+      )}
+    </ScrollReveal>
   );
 }

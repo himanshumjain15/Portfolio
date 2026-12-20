@@ -1,44 +1,33 @@
-import { TimelinePanel } from "@/components/TimelinePanel";
-import { MobileNav } from "@/components/MobileNav";
 import { MeshAurora } from "@/components/MeshAurora";
+import { FloatingNav } from "@/components/FloatingNav";
 import { HeroSection } from "@/components/HeroSection";
-import { AboutSection } from "@/components/AboutSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
-import { LeadershipSection } from "@/components/LeadershipSection";
-import { ResearchSection } from "@/components/ResearchSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { ResearchSection } from "@/components/ResearchSection";
+import { AboutSection } from "@/components/AboutSection";
 import { SkillsSection } from "@/components/SkillsSection";
+import { LeadershipSection } from "@/components/LeadershipSection";
 import { ContactSection } from "@/components/ContactSection";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function Home() {
   return (
     <>
       <MeshAurora />
-      <TimelinePanel />
-      <MobileNav />
+      <FloatingNav />
 
-      <div
-        className="main-content relative z-10"
-        style={{ marginLeft: "var(--timeline-width)" }}
-      >
-        <div id="main">
-          <HeroSection />
-          <AboutSection />
-          <ExperienceSection />
-          <ProjectsSection />
-          <ResearchSection />
-          <SkillsSection />
-          <LeadershipSection />
-          <ContactSection />
+      <main id="main" className="relative z-10">
+        <HeroSection />
+        <ExperienceSection />
+        <ProjectsSection />
+        <ResearchSection />
+        <AboutSection />
+        <SkillsSection />
+        <LeadershipSection />
+        <ContactSection />
+      </main>
 
-          {/* Footer */}
-          <footer className="py-8 text-center border-t border-border-subtle">
-            <p className="text-[13px] text-text-tertiary">
-              &copy; {new Date().getFullYear()} Himanshu Jain. Built with Next.js.
-            </p>
-          </footer>
-        </div>
-      </div>
+      <SiteFooter />
     </>
   );
 }

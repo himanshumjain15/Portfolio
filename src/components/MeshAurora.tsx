@@ -1,13 +1,4 @@
+/** Fixed page backdrop: faint grid fading out from the top, with soft mint and sky glows. */
 export function MeshAurora() {
-  return (
-    <>
-      <div className="mesh-aurora" aria-hidden="true">
-        <div className="mesh-orb mesh-orb-1" />
-        <div className="mesh-orb mesh-orb-2" />
-        <div className="mesh-orb mesh-orb-3" />
-        <div className="mesh-orb mesh-orb-4" />
-      </div>
-      <div className="noise-overlay" aria-hidden="true" />
-    </>
-  );
+  return <div className="site-backdrop" aria-hidden="true" />;
 }

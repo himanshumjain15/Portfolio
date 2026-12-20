@@ -1,170 +1,119 @@
-"use client";
+import { ArrowDown, FileText } from "lucide-react";
+import { personalInfo } from "@/data/portfolio";
+import { Sparkle } from "./Sparkle";
 
-import { useEffect, useState } from "react";
-import { FileText, Sparkles } from "lucide-react";
-import { personalInfo, floatingBadges } from "@/data/portfolio";
+const initials = personalInfo.name
+  .split(" ")
+  .map((part) => part[0])
+  .join("");
+
+// Decorative stars scattered around the hero. Positions are percentages of the section.
+const sparkles = [
+  { top: "12%", left: "14%", size: 22, o: 0.55, spin: "22s" },
+  { top: "9%", left: "78%", size: 10, o: 0.4, spin: "16s" },
+  { top: "28%", left: "88%", size: 18, o: 0.6, spin: "20s" },
+  { top: "30%", left: "24%", size: 12, o: 0.35, spin: "14s" },
+  { top: "64%", left: "6%", size: 46, o: 0.75, spin: "28s" },
+  { top: "70%", left: "90%", size: 30, o: 0.5, spin: "24s" },
+  { top: "86%", left: "70%", size: 14, o: 0.35, spin: "18s" },
+  { top: "84%", left: "30%", size: 9, o: 0.3, spin: "12s" },
+];
 
 export function HeroSection() {
-  const [greeting, setGreeting] = useState("");
-  const [showCursor, setShowCursor] = useState(true);
-  const fullGreeting = "Hello, I'm";
-
-  useEffect(() => {
-    let i = 0;
-    const timer = setInterval(() => {
-      if (i < fullGreeting.length) {
-        setGreeting(fullGreeting.slice(0, i + 1));
-        i++;
-      } else {
-        clearInterval(timer);
-        setTimeout(() => setShowCursor(false), 2000);
-      }
-    }, 60);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center py-16 overflow-hidden"
+      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-20"
     >
-      <div className="relative z-10 w-full max-w-layout mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-16 items-center">
-          {/* Left content */}
-          <div>
-            {/* Typewriter greeting */}
-            <p className="text-[16px] font-body text-text-secondary mb-3 h-6">
-              {greeting}
-              {showCursor && <span className="typewriter-cursor" />}
-            </p>
-
-            {/* Name */}
-            <h1 className="text-[44px] sm:text-[60px] lg:text-[80px] font-display font-bold leading-[1.05] mb-4 gradient-text">
-              {personalInfo.name.split(" ").slice(0, 2).join(" ")}
-            </h1>
-
-            {/* Tagline */}
-            <p
-              className="text-[20px] sm:text-[24px] font-display font-medium text-text-secondary mb-6 opacity-0 animate-fade-in-up"
-              style={{ animationDelay: "1.2s" }}
-            >
-              {personalInfo.tagline}
-            </p>
-
-            {/* Description */}
-            <p
-              className="text-[18px] sm:text-[20px] text-text-primary/85 max-w-[520px] mb-8 leading-relaxed opacity-0 animate-fade-in"
-              style={{ animationDelay: "1.5s" }}
-            >
-              {personalInfo.description}
-            </p>
-
-            {/* Status badge */}
-            <div
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full mb-8 opacity-0 animate-fade-in-up"
-              style={{
-                animationDelay: "1.8s",
-                background: "color-mix(in srgb, var(--accent-experience) 12%, transparent)",
-                border: "1px solid color-mix(in srgb, var(--accent-experience) 35%, transparent)",
-              }}
-            >
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-experience opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent-experience" />
-              </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.10em] text-accent-experience">
-                {personalInfo.degree} · {personalInfo.university} · {personalInfo.seeking}
-              </span>
-            </div>
-
-            {/* CTAs */}
-            <div
-              className="flex flex-wrap gap-3 opacity-0 animate-fade-in-up"
-              style={{ animationDelay: "2s" }}
-            >
-              <a
-                href="#projects"
-                className="btn-primary"
-                style={{ "--btn-color": "var(--accent-hero)" } as React.CSSProperties}
-              >
-                <Sparkles size={16} />
-                View My Work
-                <span className="arrow">→</span>
-              </a>
-              <a
-                href={personalInfo.resumeFile}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost"
-                style={{ "--btn-color": "var(--accent-hero)" } as React.CSSProperties}
-              >
-                <FileText size={16} />
-                Download CV
-              </a>
-            </div>
-          </div>
-
-          {/* Right — Floating badges (no headshot since not provided) */}
+      {/* Orbit rings + sparkles */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        {[420, 680, 940, 1200].map((size, i) => (
           <div
-            className="relative hidden lg:flex items-center justify-center w-[320px] h-[320px] opacity-0 animate-fade-in"
-            style={{ animationDelay: "2.2s" }}
-          >
-            {/* Decorative circles */}
-            <div
-              className="absolute w-[160px] h-[160px] rounded-full"
-              style={{
-                border: "2px solid color-mix(in srgb, var(--accent-hero) 25%, transparent)",
-                background: "color-mix(in srgb, var(--accent-hero) 5%, transparent)",
-              }}
-            />
-            <div
-              className="absolute w-[240px] h-[240px] rounded-full"
-              style={{
-                border: "1.5px solid color-mix(in srgb, var(--accent-hero) 15%, transparent)",
-              }}
-            />
-            <div
-              className="absolute w-[310px] h-[310px] rounded-full"
-              style={{
-                border: "1px solid color-mix(in srgb, var(--accent-about) 10%, transparent)",
-              }}
-            />
+            key={size}
+            className="orbit-ring"
+            style={{ width: size, height: size, opacity: 1 - i * 0.18 }}
+          />
+        ))}
+        {sparkles.map((s, i) => (
+          <Sparkle
+            key={i}
+            size={s.size}
+            style={{
+              top: s.top,
+              left: s.left,
+              "--o": s.o,
+              "--spin": s.spin,
+              "--twinkle": `${3 + (i % 3)}s`,
+            } as React.CSSProperties}
+          />
+        ))}
+      </div>
 
-            {/* Floating skill badges */}
-            {floatingBadges.map((badge, i) => {
-              const positions = [
-                { top: "0px", left: "20px", rotate: "-8deg", duration: "4.2s", distance: "-6px" },
-                { top: "10px", right: "0px", rotate: "6deg", duration: "3.8s", distance: "-5px" },
-                { bottom: "20px", left: "0px", rotate: "10deg", duration: "5.1s", distance: "-7px" },
-                { bottom: "0px", right: "10px", rotate: "-4deg", duration: "4.6s", distance: "-4px" },
-              ];
-              const { duration, distance, rotate, ...cssPos } = positions[i];
-
-              return (
-                <div
-                  key={badge.label}
-                  className="floating-badge absolute flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-0 shadow-sm border border-border-subtle"
-                  style={{
-                    ...cssPos,
-                    "--float-duration": duration,
-                    "--float-distance": distance,
-                    "--float-rotate": rotate,
-                  } as unknown as React.CSSProperties}
-                >
-                  <span
-                    className="w-2 h-2 rounded-full"
-                    style={{ backgroundColor: "var(--accent-hero)" }}
-                  />
-                  <span className="font-mono text-[12px] text-text-primary">
-                    {badge.label}
-                  </span>
-                </div>
-              );
-            })}
+      <div className="relative z-10 w-full max-w-[760px] mx-auto px-6 text-center">
+        {/* Monogram avatar */}
+        <div
+          className="mx-auto mb-5 w-24 h-24 rounded-full p-[2px] opacity-0 animate-scale-in"
+          style={{ background: "var(--accent-gradient)" }}
+        >
+          <div className="w-full h-full rounded-full bg-surface-0 flex items-center justify-center">
+            <span className="font-display text-[34px] gradient-text leading-none">{initials}</span>
           </div>
         </div>
 
+        {/* Status chip */}
+        <div
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 mb-8 rounded-lg bg-[#0B111C] border border-white/10 opacity-0 animate-fade-in-up"
+          style={{ animationDelay: "0.1s" }}
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+          </span>
+          <span className="text-[13px] font-semibold text-white/90">
+            Open to {personalInfo.seeking} roles
+          </span>
+        </div>
 
+        <h1
+          className="text-[48px] sm:text-[64px] md:text-[76px] text-text-primary leading-[1.05] opacity-0 animate-fade-in-up"
+          style={{ animationDelay: "0.2s" }}
+        >
+          {personalInfo.name}
+        </h1>
+
+        <p
+          className="mt-6 font-display text-[20px] sm:text-[24px] text-text-primary opacity-0 animate-fade-in-up"
+          style={{ animationDelay: "0.3s" }}
+        >
+          {personalInfo.tagline}
+        </p>
+
+        <p
+          className="mt-5 text-[17px] sm:text-[18px] text-text-secondary max-w-[560px] mx-auto leading-relaxed opacity-0 animate-fade-in-up"
+          style={{ animationDelay: "0.4s" }}
+        >
+          {personalInfo.degree} {personalInfo.program} @ {personalInfo.university}. Graduating{" "}
+          {personalInfo.graduationDate}.
+        </p>
+
+        <div
+          className="mt-10 flex flex-wrap items-center justify-center gap-4 opacity-0 animate-fade-in-up"
+          style={{ animationDelay: "0.5s" }}
+        >
+          <a href="#experience" className="btn-ghost group">
+            Explore my work
+            <ArrowDown size={16} className="transition-transform duration-200 group-hover:translate-y-0.5" />
+          </a>
+          <a
+            href={personalInfo.resumeFile}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+          >
+            <FileText size={16} />
+            View My Resume
+          </a>
+        </div>
       </div>
     </section>
   );
